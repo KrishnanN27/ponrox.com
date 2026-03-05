@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ponrox Integrated Manufacturing Pvt. Ltd.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;800&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b0d0f;
+        --surface: #13161a;
+        --border: #1f2428;
+        --accent: #f47c20;
+        --accent2: #e8b84b;
+        --text: #e8eaed;
+        --muted: #6b7280;
+        --mono: "Share Tech Mono", monospace;
+        --head: "Barlow Condensed", sans-serif;
+        --body: "Barlow", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--body);
+        font-weight: 300;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      /* ── NOISE TEXTURE OVERLAY ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        opacity: 0.45;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 5vw;
+        background: rgba(11, 13, 15, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+      .nav-logo .mark {
+        width: 38px;
+        height: 38px;
+        background: var(--accent);
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: 1rem;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .nav-logo .wordmark {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: 1.15rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text);
+        line-height: 1.1;
+      }
+      .nav-logo .wordmark span {
+        color: var(--accent);
+      }
+      .nav-logo .sub {
+        font-family: var(--mono);
+        font-size: 0.55rem;
+        color: var(--muted);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--head);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-cta {
+        font-family: var(--head);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.55rem 1.4rem;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent2);
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 0 5vw 7vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          linear-gradient(135deg, rgba(244, 124, 32, 0.07) 0%, transparent 50%),
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 59px,
+            rgba(255, 255, 255, 0.03) 60px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 59px,
+            rgba(255, 255, 255, 0.03) 60px
+          );
+      }
+
+      .hero-tag {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        animation: fadeUp 0.8s ease both;
+      }
+
+      .hero-title {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: clamp(3.5rem, 10vw, 9rem);
+        line-height: 0.92;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        animation: fadeUp 0.8s 0.1s ease both;
+      }
+      .hero-title .line2 {
+        color: var(--accent);
+      }
+
+      .hero-divider {
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+        margin: 2rem 0;
+        animation: fadeUp 0.8s 0.2s ease both;
+      }
+
+      .hero-sub {
+        max-width: 560px;
+        font-size: 1.05rem;
+        color: var(--muted);
+        animation: fadeUp 0.8s 0.3s ease both;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.8s 0.4s ease both;
+      }
+
+      .btn-primary {
+        font-family: var(--head);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        padding: 0.85rem 2.2rem;
+        background: var(--accent);
+        color: #fff;
+        clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--accent2);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        font-family: var(--head);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        padding: 0.85rem 2.2rem;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .hero-stats {
+        position: absolute;
+        right: 5vw;
+        bottom: 7vh;
+        display: flex;
+        gap: 3rem;
+        animation: fadeUp 0.8s 0.5s ease both;
+      }
+      .stat {
+        text-align: right;
+      }
+      .stat .n {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: 2.2rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .stat .l {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 7rem 5vw;
+      }
+
+      .section-label {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--accent);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        text-transform: uppercase;
+        line-height: 1;
+        margin-bottom: 1.5rem;
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+        font-size: 1.05rem;
+      }
+
+      .about-panel {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        clip-path: polygon(
+          0 0,
+          calc(100% - 20px) 0,
+          100% 20px,
+          100% 100%,
+          20px 100%,
+          0 calc(100% - 20px)
+        );
+      }
+      .about-panel .pill {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--accent);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        border: 1px solid var(--accent);
+        padding: 0.25rem 0.75rem;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+      }
+      .about-panel ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .about-panel ul li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .about-panel ul li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        flex-shrink: 0;
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--bg);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .service-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 2rem;
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% calc(100% - 16px),
+          calc(100% - 16px) 100%,
+          0 100%
+        );
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+        cursor: default;
+      }
+      .service-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+      }
+
+      .service-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(244, 124, 32, 0.1);
+        font-size: 1.4rem;
+      }
+
+      .service-card h3 {
+        font-family: var(--head);
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+      }
+      .service-card p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── WHY US ── */
+      #why {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .why-item {
+        padding: 1.5rem 0;
+        border-top: 2px solid var(--border);
+      }
+      .why-item:hover {
+        border-color: var(--accent);
+      }
+      .why-item .num {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: 2.5rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .why-item h4 {
+        font-family: var(--head);
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0.5rem 0 0.4rem;
+      }
+      .why-item p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--bg);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 5rem;
+        align-items: start;
+        margin-top: 3rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+      .contact-row {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .contact-row .icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(244, 124, 32, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1rem;
+      }
+      .contact-row .det h5 {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--accent);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 0.2rem;
+      }
+      .contact-row .det p {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .form-group label {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--muted);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--accent);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .form-group select option {
+        background: var(--surface);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 3rem 5vw;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+      .footer-logo {
+        font-family: var(--head);
+        font-weight: 800;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text);
+      }
+      .footer-logo span {
+        color: var(--accent);
+      }
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+      }
+      .footer-links a {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+      .footer-copy {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+      }
+
+      /* ── SCROLL REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-stats {
+          position: static;
+          margin-top: 2.5rem;
+          justify-content: flex-start;
+        }
+        #hero {
+          min-height: auto;
+          padding-top: 110px;
+          padding-bottom: 4rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .nav-links {
+          display: none;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAV ── -->
+    <nav>
+      <a href="#hero" class="nav-logo">
+        <div class="mark">PX</div>
+        <div>
+          <div class="wordmark"><span>Ponrox</span> Integrated</div>
+          <div class="sub">Manufacturing Pvt. Ltd.</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div style="position: relative; z-index: 1">
+        <p class="hero-tag">// Precision · Scale · Reliability</p>
+        <h1 class="hero-title">
+          Integrated<br />
+          <span class="line2">Manufacturing</span><br />
+          Solutions
+        </h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub">
+          Ponrox delivers end-to-end manufacturing capabilities — from precision
+          fabrication and assembly to supply chain integration — built for
+          industries that demand zero compromise.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">Explore Services</a>
+          <a href="#contact" class="btn-ghost">Request a Quote</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="n">—</div>
+          <div class="l">Years of Experience</div>
+        </div>
+        <div class="stat">
+          <div class="n">—</div>
+          <div class="l">Projects Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="n">—</div>
+          <div class="l">Industry Partners</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <p class="section-label">// Who We Are</p>
+            <h2 class="section-title">Built on<br />Precision</h2>
+            <p>
+              Ponrox Integrated Manufacturing Private Limited is a full-spectrum
+              manufacturing partner committed to delivering industrial
+              excellence. We combine advanced production technologies with deep
+              domain expertise to serve clients across critical sectors.
+            </p>
+            <p>
+              From prototype to production volume, our integrated approach
+              eliminates fragmentation, reduces lead times, and ensures
+              consistent quality at every stage of the manufacturing lifecycle.
+            </p>
+            <a
+              href="#contact"
+              class="btn-primary"
+              style="margin-top: 1.5rem; display: inline-block"
+              >Partner With Us</a
+            >
+          </div>
+          <div class="about-panel">
+            <div class="pill">Core Capabilities</div>
+            <ul>
+              <li>Precision component manufacturing</li>
+              <li>Integrated assembly &amp; sub-assembly</li>
+              <li>Quality assurance &amp; inspection</li>
+              <li>Supply chain management</li>
+              <li>Custom tooling &amp; fixtures</li>
+              <li>Engineering design support</li>
+              <li>On-time delivery commitment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ── -->
+    <section id="services">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="section-label">// What We Do</p>
+          <h2 class="section-title">Our Services</h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">⚙️</div>
+            <h3>Precision Fabrication</h3>
+            <p>
+              High-tolerance machining, cutting, and forming for components
+              requiring exact dimensional accuracy across metals and alloys.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🔩</div>
+            <h3>Assembly & Integration</h3>
+            <p>
+              Complete assembly solutions from sub-component level to finished
+              product integration, with full traceability and testing protocols.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">📐</div>
+            <h3>Engineering Support</h3>
+            <p>
+              Design-for-manufacture consultation, prototyping, and technical
+              review services to accelerate your product development cycle.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">✅</div>
+            <h3>Quality Assurance</h3>
+            <p>
+              Rigorous inspection and testing regimes — CMM, visual inspection,
+              destructive and non-destructive testing — ensuring every part
+              meets spec.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🚚</div>
+            <h3>Supply Chain Solutions</h3>
+            <p>
+              Vendor management, logistics coordination, and inventory
+              strategies that streamline your supply chain and reduce overhead
+              costs.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🏭</div>
+            <h3>Contract Manufacturing</h3>
+            <p>
+              Scalable contract manufacturing from low-volume specialty runs to
+              high-volume production, aligned to your timelines and
+              specifications.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY US ── -->
+    <section id="why">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="section-label">// Why Ponrox</p>
+          <h2 class="section-title">The Ponrox<br />Advantage</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-item reveal">
+            <div class="num">01</div>
+            <h4>Integrated Process</h4>
+            <p>
+              Single-vendor accountability from raw material to finished product
+              — no fragmentation, no communication gaps.
+            </p>
+          </div>
+          <div class="why-item reveal">
+            <div class="num">02</div>
+            <h4>Technology-Driven</h4>
+            <p>
+              Modern equipment and digital process controls ensuring
+              repeatability, traceability, and continuous improvement.
+            </p>
+          </div>
+          <div class="why-item reveal">
+            <div class="num">03</div>
+            <h4>On-Time Delivery</h4>
+            <p>
+              Robust scheduling and capacity planning that keeps your supply
+              chain moving without surprises.
+            </p>
+          </div>
+          <div class="why-item reveal">
+            <div class="num">04</div>
+            <h4>Client-Centric</h4>
+            <p>
+              Dedicated account management and transparent communication
+              throughout every project engagement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="section-label">// Reach Out</p>
+          <h2 class="section-title">Let's Build<br />Together</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-row">
+              <div class="icon">🌐</div>
+              <div class="det">
+                <h5>Website</h5>
+                <p>eponrox.com</p>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="icon">✉️</div>
+              <div class="det">
+                <h5>Email</h5>
+                <p>info@eponrox.com</p>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="icon">📞</div>
+              <div class="det">
+                <h5>Phone</h5>
+                <p>+91 — —— —— ————</p>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="icon">📍</div>
+              <div class="det">
+                <h5>Address</h5>
+                <p>Your facility address here,<br />City, State — PIN</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label>Company</label>
+                <input type="text" placeholder="Your Company Ltd." />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@company.com" required />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service Required</label>
+              <select>
+                <option value="">— Select a service —</option>
+                <option>Precision Fabrication</option>
+                <option>Assembly & Integration</option>
+                <option>Engineering Support</option>
+                <option>Quality Assurance</option>
+                <option>Supply Chain Solutions</option>
+                <option>Contract Manufacturing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message / Requirements</label>
+              <textarea
+                placeholder="Tell us about your project, volumes, timelines, and any specific requirements…"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn-primary"
+              style="align-self: flex-start; cursor: pointer"
+            >
+              Send Enquiry →
+            </button>
+            <p
+              id="form-msg"
+              style="
+                font-family: var(--mono);
+                font-size: 0.7rem;
+                color: var(--accent);
+                display: none;
+                margin-top: 0.5rem;
+              "
+            >
+              ✓ Message received — we'll be in touch within 24 hours.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span>Ponrox</span> Integrated Manufacturing Pvt. Ltd.
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#why">Why Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p class="footer-copy">
+          © 2025 Ponrox Integrated Manufacturing Pvt. Ltd. · eponrox.com
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      // Form handler (replace with real backend / formspree / etc.)
+      function handleSubmit(e) {
+        e.preventDefault();
+        document.getElementById("form-msg").style.display = "block";
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>
